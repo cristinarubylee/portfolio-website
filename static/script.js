@@ -33,20 +33,22 @@ document.addEventListener('DOMContentLoaded', function() {
           const formData = new FormData(form);
           
           try {
-              const response = await fetch('/contact', {
+              const response = await fetch("https://formspree.io/f/mvgbyzkn", {
                   method: 'POST',
-                  body: formData
+                  body: formData,
+                  headers: { "Accept": "application/json" }
               });
               
               const result = await response.json();
-
-              alert(result.message);
               
-              if (result.success) {
+              if (response.ok) {
+                  alert("Message sent successfully!");
                   form.reset()
                   if (typeof grecaptcha !== 'undefined') {
                       grecaptcha.reset();
                   }
+              } else {
+                  alert(result.error || "reCAPTCHA verification failed. Please try again.")
               }
           } catch (error) {
               alert("An error occurred while sending the message.");
